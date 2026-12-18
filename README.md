@@ -43,8 +43,12 @@ Projekte:
 | `src/ISE7.Pwsh` | `pwsh.exe` im Programmordner (für Skripte, die sich über `$PSHOME\pwsh.exe` neu starten) |
 | `src/ISE7.Test` | Konsolen-Tests für den Kern (auch unter Linux) |
 
-## Lizenz
+## Urheberrecht und Lizenz
 
-MIT – siehe [LICENSE](LICENSE). Enthält/nutzt [PowerShell](https://github.com/PowerShell/PowerShell) (MIT), [.NET](https://github.com/dotnet/runtime) (MIT) und [AvalonEdit](https://github.com/icsharpcode/AvalonEdit) (MIT).
+Copyright © 2026 **Marcel Baumann-Marx** ([marxi273](https://github.com/marxi273)). Alle Urheberrechte an ISE7 liegen beim Autor.
 
-Kein offizielles Microsoft-Produkt.
+ISE7 ist freie Software unter der **GNU General Public License v3.0 oder später** (GPL-3.0-or-later) – siehe [LICENSE](LICENSE). Du darfst ISE7 nutzen, verändern und weitergeben; veränderte Versionen müssen ebenfalls unter der GPL mit Quellcode veröffentlicht werden und den Urheberrechtsvermerk behalten. ISE7 wird ohne jede Gewährleistung bereitgestellt.
+
+Enthält/nutzt [PowerShell](https://github.com/PowerShell/PowerShell) (MIT), [.NET](https://github.com/dotnet/runtime) (MIT) und [AvalonEdit](https://github.com/icsharpcode/AvalonEdit) (MIT) – deren Urheberrechte liegen bei den jeweiligen Autoren.
+
+Kein offizielles Microsoft-Produkt. „PowerShell“ und „Windows“ sind Marken der Microsoft Corporation.

@@ -1,3 +1,7 @@
+// Copyright (c) 2026 Marcel Baumann-Marx (marxi273)
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ISE7 – https://github.com/marxi273/ISE7
+
 using System.Diagnostics;
 using System.Reflection;
 

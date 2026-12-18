@@ -1,3 +1,7 @@
+// Copyright (c) 2026 Marcel Baumann-Marx (marxi273)
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ISE7 – https://github.com/marxi273/ISE7
+
 using System;
 using System.Collections.Generic;
 using System.Security;
@@ -121,7 +125,11 @@ static class Dialogs
             "Strg+T neue PowerShell-Registerkarte · Strg+Umschalt+R Remote-Registerkarte\n" +
             "Strg+J Snippets · Strg+Leertaste IntelliSense · Tab vervollständigt\n" +
             "Strg+1/2/3 Skriptbereich oben/rechts/maximiert · Strg+R Skriptbereich ein/aus\n" +
-            "Strg+F oder Strg+F7 Suchen · Strg+H Ersetzen · Strg+G Gehe zu Zeile · Strg+] passende Klammer",
+            "Strg+F oder Strg+F7 Suchen · Strg+H Ersetzen · Strg+G Gehe zu Zeile · Strg+] passende Klammer\n\n" +
+            "Copyright © 2026 Marcel Baumann-Marx (marxi273)\n" +
+            "Lizenz: GNU General Public License v3.0 oder später (GPL-3.0-or-later).\n" +
+            "Dieses Programm wird ohne jede Gewährleistung bereitgestellt.\n" +
+            "Quellcode und Lizenztext: https://github.com/marxi273/ISE7",
             "Über ISE7", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Marcel Baumann-Marx (marxi273)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # Lädt die Module, die pwsh.exe mitbringt, das PowerShell-SDK aber nicht, nach extra-modules/.
 # Beim Veröffentlichen (dotnet publish) kopiert ISE7.csproj sie nach $PSHOME\Modules.
 $ziel = Join-Path $PSScriptRoot '..\extra-modules'

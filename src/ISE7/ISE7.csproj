@@ -11,7 +11,7 @@
     <AssemblyName>ISE7</AssemblyName>
     <RootNamespace>Ise7</RootNamespace>
     <ApplicationIcon>ise7.ico</ApplicationIcon>
-    <Version>3.3.3</Version>
+    <Version>3.3.4</Version>
     <Product>ISE7</Product>
     <Description>Integrated Scripting Environment für PowerShell 7</Description>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>

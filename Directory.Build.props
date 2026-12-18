@@ -1,0 +1,10 @@
+<Project>
+  <!-- Urheber- und Lizenzangaben für alle Projekte (erscheinen in den Dateieigenschaften von ISE7.exe/pwsh.exe) -->
+  <PropertyGroup>
+    <Authors>Marcel Baumann-Marx (marxi273)</Authors>
+    <Company>Marcel Baumann-Marx</Company>
+    <Copyright>Copyright © 2026 Marcel Baumann-Marx (marxi273). Lizenz: GPL-3.0-or-later.</Copyright>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/marxi273/ISE7</RepositoryUrl>
+  </PropertyGroup>
+</Project>
