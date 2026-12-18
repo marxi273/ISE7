@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ISE7.Core/ISE7.Core.csproj" />
+    <Project Path="src/ISE7.Test/ISE7.Test.csproj" />
+    <Project Path="src/ISE7/ISE7.csproj" />
+  </Folder>
+</Solution>

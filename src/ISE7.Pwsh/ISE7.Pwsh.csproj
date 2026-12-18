@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- pwsh.exe im ISE7-Ordner: vollwertige PowerShell-7-Konsole ($PSHOME\pwsh.exe), z. B. für Skripte, die sich neu starten -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- wie das echte pwsh unter Windows: Windows Forms und WPF für GUI-Skripte -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>pwsh</AssemblyName>
+    <RootNamespace>Ise7.Pwsh</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Version>7.6.11</Version>
+    <Product>PowerShell (ISE7)</Product>
+    <SatelliteResourceLanguages>de;en</SatelliteResourceLanguages>
+    <ApplicationIcon>../ISE7/ise7.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.11" />
+    <Compile Include="../ISE7.Core/IdentityResolver.cs" Link="IdentityResolver.cs" />
+  </ItemGroup>
+</Project>

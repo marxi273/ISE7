@@ -1,0 +1,81 @@
+﻿ISE7 3.3.3 – Integrated Scripting Environment für PowerShell 7 und Windows PowerShell 5.1
+=========================================================================================
+Starten: ISE7.exe (keine Installation nötig, .NET 10 und PowerShell 7.6 sind enthalten).
+Beim ersten Start kann Windows SmartScreen warnen („Unbekannter Herausgeber“) → „Weitere Informationen“ → „Trotzdem ausführen“.
+
+Neu in 3.3: Dark Mode – Ansicht → Darstellung → Hell / Dunkel / Wie Windows
+  - Dunkel färbt die ganze Oberfläche (Menüs, Symbolleiste, Registerkarten, Statusleiste, Dialoge, Titelleiste)
+    und stellt Editor/Konsole auf „Dunkle Konsole, dunkler Editor“ um (zurück auf Hell → wieder „Standard“;
+    ein eigenes Farbschema aus Tools → Optionen bleibt unangetastet).
+  - „Wie Windows“ folgt der Windows-Einstellung „App-Modus“ (auch beim Umschalten während ISE7 läuft).
+  - Windows-Meldungsfenster (MessageBox) bleiben hell – das gibt Windows vor.
+
+Neu in 3.1: Windows-PowerShell-5.1-Registerkarte (Datei → Neue Windows-PowerShell-5.1-Registerkarte, Strg+Umschalt+T,
+oder Symbol „5.1“ in der Symbolleiste)
+  - Für alles, was nur in Windows PowerShell 5.1 läuft: z. B. PnP.PowerShell 1.x mit Connect-PnPOnline -UseWebLogin,
+    alte Module ohne PowerShell-7-Unterstützung, -ComObject-/WinForms-Altlasten.
+  - Konsole, F5/F8, Read-Host, Write-Progress, IntelliSense, Haltepunkte und psedit arbeiten wie gewohnt – nur eben mit 5.1
+    ($PSVersionTable.PSVersion = 5.1, Module aus Dokumente\WindowsPowerShell\Modules).
+  - Die Registerkarte heißt „PowerShell N (5.1)“, die Statusleiste zeigt „Bereit – Windows PowerShell 5.1“.
+  - Profile: Dokumente\WindowsPowerShell\profile.ps1 (und $PSHOME\profile.ps1 von 5.1). Die ISE-Profile
+    (Microsoft.PowerShellISE_profile.ps1) werden NICHT geladen, weil sie das ISE-Objektmodell erwarten.
+  - $psISE gibt es in der 5.1-Registerkarte nicht (wie bei einer Remotesitzung).
+  - Neu in 3.2 – automatisches Umschalten: F5/F8 in einer PowerShell-7-Registerkarte mit einem Skript, das 5.1 braucht,
+    führt es automatisch in einer 5.1-Registerkarte aus (eine freie wird wiederverwendet, sonst eine neue angelegt).
+    Die Datei samt Haltepunkten wandert mit. Erkannt werden:
+      #Requires -PSEdition Desktop                (eigene Skripte damit kennzeichnen)
+      Connect-PnPOnline … -UseWebLogin            (nur PnP.PowerShell 1.x)
+    Treffer in Kommentaren/Zeichenketten zählen nicht. Abschalten: Tools → Optionen → Allgemeine Einstellungen
+    (dann wird nachgefragt).
+  - exit schließt die Registerkarte, Exit-PSSession wird abgewiesen. Enter-PSSession geht nur in PowerShell-7-Registerkarten.
+
+Neu in 3.0: Jede PowerShell-Registerkarte läuft in einem eigenen Prozess
+  - Module mit unterschiedlichen DLL-Versionen (z. B. Exchange Online und Microsoft Graph) stören sich nicht,
+    wenn sie in verschiedenen Registerkarten (Strg+T) laufen. Zusätzlich lädt ISE7 die neueste Anmeldebibliothek (MSAL) vorab.
+  - Abbrechen (Strg+Pause oder Stopp-Knopf) beendet den Befehl wie in der ISE 5.1. Reagiert er nicht binnen 3 Sekunden, startet ISE7 die PowerShell der Registerkarte automatisch neu (Variablen/Verbindungen weg, Skripte bleiben offen). Abschaltbar unter Tools → Optionen.
+    Oder Debuggen → „PowerShell-Prozess neu starten“. Die Skripte bleiben offen, nur Variablen/Verbindungen sind weg.
+  - Abschalten (alter Betrieb in einem Prozess): Tools → Optionen → Allgemeine Einstellungen.
+  - Laufanzeige: Balken und Uhr in der Statusleiste und in der Konsolenzeile, solange ein Befehl läuft.
+  - Ausgabe markieren/kopieren, während ein Skript läuft: Die Konsole springt nicht mehr ans Ende, solange etwas markiert ist (Klick ins Leere = wieder mitlaufen).
+  - Nach dem Kopieren (Strg+C) springt der Cursor an den Anfang der kopierten Zeile – im Skript und in der Konsole.
+  - Diagnoseprotokoll: %APPDATA%\ISE7\ise7.log
+  - pwsh.exe liegt mit im Ordner ($PSHOME\pwsh.exe): vollwertige PowerShell-7.6-Konsole, z. B. für Skripte, die sich neu starten.
+
+Was die ISE 5.1 kann, kann ISE7 auch
+  - Mehrere PowerShell-Registerkarten (Strg+T), jede mit eigener Sitzung, eigener Konsole und eigenen Skripten
+  - Remote: Enter-PSSession / Exit-PSSession / Enter-PSHostProcess direkt in der Konsole,
+    Remote-Registerkarte über Datei → Neue Remote-PowerShell-Registerkarte (Strg+Umschalt+R),
+    psedit <Datei> öffnet in der Remotesitzung Dateien des Remote-Rechners (Speichern schreibt zurück, Haltepunkte gehen auch)
+  - Debugger: Haltepunkte (F9, rote Punkte; deaktivierte = Kreis), Variablenwert als Tooltip beim Überfahren,
+    Aufrufliste, Haltepunkte aus der Konsole (Set-PSBreakpoint) erscheinen im Editor
+  - Snippets (Strg+J) inkl. New-IseSnippet / Get-IseSnippet / Import-IseSnippet (Ordner Dokumente\WindowsPowerShell\Snippets)
+  - $psISE-Objektmodell (CurrentFile.Editor, PowerShellTabs, Options, AddOnsMenu, Vertical/HorizontalAddOnTools …)
+  - Add-Ons-Menü über $psISE.CurrentPowerShellTab.AddOnsMenu.Submenus.Add('Name', { … }, 'Ctrl+Alt+X')
+  - Out-GridView (Filter, Sortieren, -PassThru/-OutputMode), Show-Command, Get-Help -ShowWindow
+  - Befehls-Add-On rechts mit Parameterformular (Ausführen / Einfügen / Kopieren)
+  - Optionen (Tools → Optionen): Designs, Schrift, Token-Farben für Skript und Konsole, Zeilennummern, Gliederung …
+  - Automatisches Speichern alle 2 Minuten, Wiederherstellung nach Absturz
+  - Skriptbereich oben / rechts / maximiert / ausgeblendet, Zoom-Regler in der Statusleiste, Drucken
+  - $Host.EnterNestedPrompt(), Start-Transcript, „exit“ schließt die Registerkarte (wie die ISE)
+  - Zusätzlich mitgeliefert: Compress-/Expand-Archive, Install-Module/Install-PSResource, PackageManagement, Start-ThreadJob
+
+Tasten
+  F5 / F8              Skript ausführen / Auswahl bzw. Zeile ausführen     Strg+Pause  Abbrechen
+  F9                   Haltepunkt     Strg+Umschalt+F9 alle entfernen     Strg+Umschalt+L Haltepunkte auflisten
+  F10 / F11            Prozedur-/Einzelschritt, Umschalt+F11 Rücksprung, Umschalt+F5 Debugger beenden, Strg+Umschalt+D Aufrufliste
+  Strg+T / Strg+W      neue / schließen PowerShell-Registerkarte          Strg+Umschalt+R Remote-Registerkarte
+  Strg+Umschalt+T      neue Windows-PowerShell-5.1-Registerkarte
+  Strg+N/O/S/F4        Neu / Öffnen / Speichern / Datei schließen         Strg+P Drucken
+  Strg+J               Snippets       Strg+Leertaste IntelliSense         Tab vervollständigt (Konsole und hinter Wörtern im Skript)
+  Strg+F (oder Strg+F7) / F3 / Umschalt+F3 / Strg+H / Strg+G   Suchen / weiter / zurück / Ersetzen / Gehe zu Zeile
+  Strg+]               zur passenden Klammer    Strg+M Gliederung      Strg+U / Strg+Umschalt+U klein / GROSS
+  Strg+K / Strg+Umschalt+K   aus-/einkommentieren
+  Strg+1 / 2 / 3       Skriptbereich oben / rechts / maximiert            Strg+R Skriptbereich ein/aus
+  Strg+D / Strg+I      zur Konsole / zum Skriptbereich                    Strg+Tab nächste Datei
+  Strg+Umschalt+P      PowerShell in eigenem Fenster starten               F1 Hilfe zum Befehl unter dem Cursor
+  Strg+Plus/Minus/0, Strg+Mausrad   Zoom
+
+Profile: Dokumente\PowerShell\profile.ps1 und Dokumente\PowerShell\Microsoft.ISE7_profile.ps1 (Tools → Profil bearbeiten).
+Ausführungsrichtlinie: RemoteSigned.  Einstellungen: %APPDATA%\ISE7\settings.json  –  Automatische Sicherungen: %APPDATA%\ISE7\AutoSave
+Hinweis Remoting per WinRM: Zielrechner braucht Enable-PSRemoting; ohne Domäne ggf. TrustedHosts am Client setzen
+(Set-Item WSMan:\localhost\Client\TrustedHosts -Value 'rechner' – als Administrator). SSH-Remoting: Enter-PSSession -HostName …

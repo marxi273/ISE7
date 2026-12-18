@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- GUI-Skripte (Add-Type System.Windows.Forms) brauchen Windows Forms im Paket -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>ISE7</AssemblyName>
+    <RootNamespace>Ise7</RootNamespace>
+    <ApplicationIcon>ise7.ico</ApplicationIcon>
+    <Version>3.3.3</Version>
+    <Product>ISE7</Product>
+    <Description>Integrated Scripting Environment für PowerShell 7</Description>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>de;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+    <ProjectReference Include="../ISE7.Core/ISE7.Core.csproj" />
+    <Resource Include="ise7.ico" />
+  </ItemGroup>
+  <!-- PowerShell sucht seine eingebauten Module unter $PSHOME\Modules; beim Veröffentlichen für win-x64 landen sie sonst unter runtimes\win\… -->
+  <Target Name="PsModulesNachPSHOME" AfterTargets="Publish">
+    <ItemGroup><PsMods Include="$(PublishDir)runtimes/win/lib/net10.0/Modules/**/*" /></ItemGroup>
+    <Copy SourceFiles="@(PsMods)" DestinationFiles="@(PsMods->'$(PublishDir)Modules/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <RemoveDir Directories="$(PublishDir)runtimes/unix;$(PublishDir)runtimes/win/lib/net10.0/Modules" />
+    <!-- Module, die pwsh mitbringt, das SDK aber nicht: Archive, PSResourceGet, PowerShellGet, PackageManagement, ThreadJob -->
+    <ItemGroup><ExtraMods Include="$(MSBuildProjectDirectory)/../../extra-modules/**/*" /></ItemGroup>
+    <Copy SourceFiles="@(ExtraMods)" DestinationFiles="@(ExtraMods->'$(PublishDir)Modules/%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+</Project>
