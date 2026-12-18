@@ -1,7 +1,3 @@
-// Copyright (c) 2026 Marcel Baumann-Marx (marxi273)
-// SPDX-License-Identifier: GPL-3.0-or-later
-// ISE7 – https://github.com/marxi273/ISE7
-
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -128,7 +124,7 @@ public sealed class MainWindow : Window
             if (cand != null) first.SelectFile(cand);
         }
         ApplySettings();
-        Loaded += (_, _) => { first.Console.FocusInput(); first.Start(); EnsureCimRuntime(); };
+        Loaded += (_, _) => { first.Console.FocusInput(); first.Start(); };
     }
 
     // =====================================================================  PowerShell-Registerkarten
@@ -785,16 +781,6 @@ public sealed class MainWindow : Window
         EngineState.Debugging => "Angehalten im Debugger – F5 weiter, F10/F11 Schritt, Umschalt+F5 beenden",
         _ => ""
     };
-
-    /// <summary>CIM-Komponente (Get-CimInstance) beim ersten Start von nuget.org nachladen – siehe Ise7.Core.CimRuntime.</summary>
-    async void EnsureCimRuntime()
-    {
-        if (CimRuntime.Present) return;
-        SetStatus("Lade CIM-Komponente von Microsoft (einmalig) …");
-        var err = await CimRuntime.EnsureAsync(Log.Write);
-        SetStatus(err == null ? "CIM-Komponente von Microsoft geladen – Get-CimInstance ist verfügbar."
-                              : "CIM-Befehle (Get-CimInstance) noch nicht verfügbar: Download fehlgeschlagen – neuer Versuch beim nächsten Start.");
-    }
 
     public void SetStatus(string text) { tempStatus = null; statusText.Text = text; statusHoldUntil = text.Length > 0 ? DateTime.UtcNow.AddSeconds(4) : DateTime.MinValue; }
     DateTime statusHoldUntil;

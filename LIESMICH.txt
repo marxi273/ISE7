@@ -1,10 +1,5 @@
-﻿ISE7 3.4.0 – Integrated Scripting Environment für PowerShell 7 und Windows PowerShell 5.1
+﻿ISE7 3.3.3 – Integrated Scripting Environment für PowerShell 7 und Windows PowerShell 5.1
 =========================================================================================
-Copyright © 2026 Marcel Baumann-Marx (marxi273) – Lizenz GPL-3.0-or-later, ohne Gewährleistung – https://github.com/marxi273/ISE7
-Komponenten Dritter (PowerShell, .NET, AvalonEdit u. a.) und ihre Lizenzen: THIRD-PARTY-NOTICES.txt
-CIM-Befehle (Get-CimInstance u. a.): Die nötige Microsoft-Komponente darf nicht mitgeliefert werden – ISE7 lädt sie beim ersten
-Start einmalig von nuget.org (Microsoft, Prüfsumme wird kontrolliert) nach %LOCALAPPDATA%\ISE7\Komponenten. Ohne Internet beim
-ersten Start: CIM-Befehle gehen erst nach einem späteren Start mit Internetverbindung.
 Starten: ISE7.exe (keine Installation nötig, .NET 10 und PowerShell 7.6 sind enthalten).
 Beim ersten Start kann Windows SmartScreen warnen („Unbekannter Herausgeber“) → „Weitere Informationen“ → „Trotzdem ausführen“.
 

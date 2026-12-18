@@ -8,8 +8,6 @@
 
 Fertige Version unter **[Releases](../../releases)**: ZIP entpacken, `ISE7.exe` starten – keine Installation nötig, .NET 10 und PowerShell 7.6 sind enthalten (Windows 10/11 x64).
 
-Beim ersten Start lädt ISE7 einmalig die CIM-Komponente von Microsoft (`Microsoft.Management.Infrastructure.Runtime.Win` von nuget.org, für `Get-CimInstance` & Co.) – deren Lizenz erlaubt keine Weitergabe in der ZIP.
-
 Beim ersten Start kann Windows SmartScreen warnen („Unbekannter Herausgeber“) → „Weitere Informationen“ → „Trotzdem ausführen“.
 
 ## Funktionen
@@ -45,12 +43,8 @@ Projekte:
 | `src/ISE7.Pwsh` | `pwsh.exe` im Programmordner (für Skripte, die sich über `$PSHOME\pwsh.exe` neu starten) |
 | `src/ISE7.Test` | Konsolen-Tests für den Kern (auch unter Linux) |
 
-## Urheberrecht und Lizenz
+## Lizenz
 
-Copyright © 2026 **Marcel Baumann-Marx** ([marxi273](https://github.com/marxi273)). Alle Urheberrechte an ISE7 liegen beim Autor.
+MIT – siehe [LICENSE](LICENSE). Enthält/nutzt [PowerShell](https://github.com/PowerShell/PowerShell) (MIT), [.NET](https://github.com/dotnet/runtime) (MIT) und [AvalonEdit](https://github.com/icsharpcode/AvalonEdit) (MIT).
 
-ISE7 ist freie Software unter der **GNU General Public License v3.0 oder später** (GPL-3.0-or-later) – siehe [LICENSE](LICENSE). Du darfst ISE7 nutzen, verändern und weitergeben; veränderte Versionen müssen ebenfalls unter der GPL mit Quellcode veröffentlicht werden und den Urheberrechtsvermerk behalten. ISE7 wird ohne jede Gewährleistung bereitgestellt.
-
-Enthält/nutzt [PowerShell](https://github.com/PowerShell/PowerShell) (MIT), [.NET](https://github.com/dotnet/runtime) (MIT) und [AvalonEdit](https://github.com/icsharpcode/AvalonEdit) (MIT) – deren Urheberrechte liegen bei den jeweiligen Autoren. Alle Lizenztexte der mitgelieferten Komponenten: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) (wird mit `python3 tools/make-notices.py` erzeugt).
-
-Kein offizielles Microsoft-Produkt. „PowerShell“ und „Windows“ sind Marken der Microsoft Corporation.
+Kein offizielles Microsoft-Produkt.
