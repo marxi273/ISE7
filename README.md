@@ -49,6 +49,6 @@ Copyright © 2026 **Marcel Baumann-Marx** ([marxi273](https://github.com/marxi27
 
 ISE7 ist freie Software unter der **GNU General Public License v3.0 oder später** (GPL-3.0-or-later) – siehe [LICENSE](LICENSE). Du darfst ISE7 nutzen, verändern und weitergeben; veränderte Versionen müssen ebenfalls unter der GPL mit Quellcode veröffentlicht werden und den Urheberrechtsvermerk behalten. ISE7 wird ohne jede Gewährleistung bereitgestellt.
 
-Enthält/nutzt [PowerShell](https://github.com/PowerShell/PowerShell) (MIT), [.NET](https://github.com/dotnet/runtime) (MIT) und [AvalonEdit](https://github.com/icsharpcode/AvalonEdit) (MIT) – deren Urheberrechte liegen bei den jeweiligen Autoren.
+Enthält/nutzt [PowerShell](https://github.com/PowerShell/PowerShell) (MIT), [.NET](https://github.com/dotnet/runtime) (MIT) und [AvalonEdit](https://github.com/icsharpcode/AvalonEdit) (MIT) – deren Urheberrechte liegen bei den jeweiligen Autoren. Alle Lizenztexte der mitgelieferten Komponenten: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) (wird mit `python3 tools/make-notices.py` erzeugt).
 
 Kein offizielles Microsoft-Produkt. „PowerShell“ und „Windows“ sind Marken der Microsoft Corporation.

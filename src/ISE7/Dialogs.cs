@@ -129,7 +129,8 @@ static class Dialogs
             "Copyright © 2026 Marcel Baumann-Marx (marxi273)\n" +
             "Lizenz: GNU General Public License v3.0 oder später (GPL-3.0-or-later).\n" +
             "Dieses Programm wird ohne jede Gewährleistung bereitgestellt.\n" +
-            "Quellcode und Lizenztext: https://github.com/marxi273/ISE7",
+            "Quellcode und Lizenztext: https://github.com/marxi273/ISE7\n" +
+            "Enthält PowerShell, .NET und AvalonEdit (MIT) u. a. – siehe THIRD-PARTY-NOTICES.txt im Programmordner.",
             "Über ISE7", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }
