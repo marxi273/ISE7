@@ -17,7 +17,10 @@
     <ApplicationIcon>../ISE7/ise7.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <!-- CIM-Laufzeit: Microsoft-Lizenz ohne Weitergaberecht → nicht ausliefern, wird zur Laufzeit von nuget.org geladen (CimRuntime.cs) -->
+    <PackageReference Include="Microsoft.Management.Infrastructure.Runtime.Win" Version="3.0.0" ExcludeAssets="runtime;native" PrivateAssets="all" />
     <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.11" />
     <Compile Include="../ISE7.Core/IdentityResolver.cs" Link="IdentityResolver.cs" />
+    <Compile Include="../ISE7.Core/CimRuntime.cs" Link="CimRuntime.cs" />
   </ItemGroup>
 </Project>

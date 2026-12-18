@@ -6117,7 +6117,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ====================================================================================================
-Microsoft.Management.Infrastructure.Runtime.Win 3.0.0 – LICENSE.txt
+Microsoft.Management.Infrastructure.Runtime.Win 3.0.0 – NICHT in ISE7 enthalten; wird beim ersten Start direkt von nuget.org (Microsoft) geladen – LICENSE.txt
 ====================================================================================================
 
 MICROSOFT SOFTWARE LICENSE TERMS

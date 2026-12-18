@@ -94,6 +94,8 @@ def main():
         m = re.search(r'<license type="(\w+)">([^<]+)</license>', t)
         url = (re.search(r"<licenseUrl>([^<]+)</licenseUrl>", t) or [None, ""])[1]
         title = name.replace("/", " ")
+        if name.lower().startswith("microsoft.management.infrastructure.runtime.win/"):
+            title += " – NICHT in ISE7 enthalten; wird beim ersten Start direkt von nuget.org (Microsoft) geladen"
         if m and m.group(1) == "expression" and m.group(2) == "MIT":
             out.append(block(f"{title} – MIT", f"{cr}\n\n{MIT}"))
         elif m and m.group(1) == "expression" and m.group(2) == "BSD-2-Clause":

@@ -14,6 +14,7 @@ static class Program
     {
         System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
         Ise7.Core.IdentityResolver.Register(null);
+        Ise7.Core.CimRuntime.InstallResolver();
         return ConsoleShell.Start(null, null, args);
     }
 }

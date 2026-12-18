@@ -62,6 +62,7 @@ static class Program
     static void Main(string[] args)
     {
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        Ise7.Core.CimRuntime.InstallResolver();
         if (args.Length > 0 && args[0].StartsWith("-") && args[0] != "--engine")
         {   // Aufruf wie powershell.exe/pwsh.exe (Skripte starten sich über (Get-Process -Id $PID).Path neu) → an pwsh.exe weiterreichen
             Environment.Exit(ForwardToPwsh(args));

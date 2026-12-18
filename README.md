@@ -8,6 +8,8 @@
 
 Fertige Version unter **[Releases](../../releases)**: ZIP entpacken, `ISE7.exe` starten – keine Installation nötig, .NET 10 und PowerShell 7.6 sind enthalten (Windows 10/11 x64).
 
+Beim ersten Start lädt ISE7 einmalig die CIM-Komponente von Microsoft (`Microsoft.Management.Infrastructure.Runtime.Win` von nuget.org, für `Get-CimInstance` & Co.) – deren Lizenz erlaubt keine Weitergabe in der ZIP.
+
 Beim ersten Start kann Windows SmartScreen warnen („Unbekannter Herausgeber“) → „Weitere Informationen“ → „Trotzdem ausführen“.
 
 ## Funktionen
